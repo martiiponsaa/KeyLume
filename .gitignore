@@ -1,0 +1,15 @@
+__pycache__/
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+build/
+dist/
+*.egg-info/
+.claude/settings.local.json
+
+# Documentación de trabajo local (no se publica)
+CLAUDE.md
+project-context/
+docs/

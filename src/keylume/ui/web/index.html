@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'unsafe-eval'; img-src data:">
+<title>KeyLume</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<aside class="side" id="side">
+  <button class="nav" id="collapse"></button>
+  <nav id="nav" aria-label="Secciones"></nav>
+</aside>
+
+<div class="content">
+  <header class="bar">
+    <button class="back" id="back" hidden></button>
+    <h1 id="title"></h1>
+    <span id="title-switch"></span>
+    <p class="link" id="link" role="status"><i></i><span>Iniciando…</span></p>
+    <button class="button" id="pause">Pausar luces</button>
+  </header>
+
+  <section class="stage" id="stage" aria-label="Teclado en vivo"><div class="board"><div class="keys" id="keys"></div></div></section>
+
+  <main class="page" id="page"></main>
+
+  <main class="calibration" id="calibration" hidden>
+    <h2>¿Qué tecla está encendida?</h2>
+    <p>Púlsala en tu teclado. Si no reacciona, como pasa con Fn, haz clic en ella arriba.</p>
+    <div class="progress"><i id="calibration-bar"></i></div>
+    <p class="count" id="calibration-count"></p>
+    <div class="row">
+      <button class="button strong" id="calibration-none">No se enciende ninguna</button>
+      <button class="button" id="calibration-back">Deshacer la última</button>
+      <button class="button quiet" id="calibration-cancel">Salir sin guardar</button>
+    </div>
+    <p class="hint">¿Todo apagado? Sube el brillo con Fn + F8. No pulses el botón de encendido: si se ilumina, elige «No se enciende ninguna».</p>
+  </main>
+</div>
+<script>/*SCRIPT*/</script>
+</body>
+</html>
