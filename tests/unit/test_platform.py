@@ -71,6 +71,22 @@ def test_private_file_has_a_single_permission(tmp_path: Path) -> None:
     assert acl.count(b":(") == 1 and b":(F)" in acl
 
 
+def test_private_file_drops_permissions_windows_sets_explicitly(tmp_path: Path) -> None:
+    # Una carpeta sin permisos heredables: Windows da a los archivos nuevos el DACL
+    # por defecto del proceso como permisos explícitos (pasa en los runners de CI).
+    folder = tmp_path / "sin-herencia"
+    folder.mkdir()
+    subprocess.run(
+        ["icacls", str(folder), "/inheritance:r", "/grant:r", "*S-1-3-4:F"],
+        capture_output=True,
+        check=True,
+    )
+    path = folder / "api.json"
+    write_private(path, "uno")
+    acl = subprocess.run(["icacls", str(path)], capture_output=True, check=True).stdout
+    assert acl.count(b":(") == 1 and b":(F)" in acl
+
+
 def test_detects_gg_processes(monkeypatch: pytest.MonkeyPatch) -> None:
     assert any(name.lower() == "python.exe" for name in steelseries.process_names())
     for names, expected in (
